@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{MM}-{DD}-{YYYY}-{####}",
+ "creation": "2026-01-07 21:25:19.571515",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "company",
+  "contract_type",
+  "status",
+  "column_break_vsri",
+  "contract_start_date",
+  "contract_end_date",
+  "periodicity",
+  "no_of_visit",
+  "section_break_jijs",
+  "equipment"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "contract_start_date",
+   "fieldtype": "Date",
+   "label": "Contract Start Date"
+  },
+  {
+   "fieldname": "contract_end_date",
+   "fieldtype": "Date",
+   "label": "Contract End Date"
+  },
+  {
+   "fieldname": "contract_type",
+   "fieldtype": "Select",
+   "label": "Contract Type",
+   "options": "\nPPM\nAMC"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nDraft\nActive\nExpired"
+  },
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Table",
+   "label": "Equipment",
+   "options": "Equipment"
+  },
+  {
+   "fieldname": "column_break_vsri",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "periodicity",
+   "fieldtype": "Select",
+   "label": "periodicity",
+   "options": "\nWeekly\nMonthly\nQuarterly\nHalf Yearly\nYearly\nRandom"
+  },
+  {
+   "fieldname": "section_break_jijs",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "no_of_visit",
+   "fieldtype": "Int",
+   "label": "No Of Visit"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Maintenance Schedule",
+   "link_fieldname": "custom_service_contract_management"
+  }
+ ],
+ "modified": "2026-01-08 15:31:25.896761",
+ "modified_by": "Administrator",
+ "module": "al_sahel_medical",
+ "name": "Service Contract Management",
+ "naming_rule": "Expression",
+ "owner": "mjadhao75@gmail.com",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

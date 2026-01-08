@@ -48,6 +48,11 @@ app_license = "mit"
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
+doctype_js = {"Delivery Note" : "public/js/delivery_note.js"}
+
+
+
+
 # Svg Icons
 # ------------------
 # include app icons in desk
@@ -145,6 +150,20 @@ app_license = "mit"
 # 	}
 # }
 
+
+doc_events = {
+    "Maintenance Visit": {
+        "validate": "al_sahel_medical.al_sahel_medical.api.maintenance_visit.set_amc_from_serial"
+    }
+}
+
+
+
+
+
+
+
+
 # Scheduled Tasks
 # ---------------
 
@@ -155,16 +174,31 @@ app_license = "mit"
 # 	"daily": [
 # 		"al_sahel_medical.tasks.daily"
 # 	],
-# 	"hourly": [
-# 		"al_sahel_medical.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"al_sahel_medical.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"al_sahel_medical.tasks.monthly"
-# 	],
+# 	# "hourly": [
+# 	# 	"al_sahel_medical.tasks.hourly"
+# 	# ],
+# 	# "weekly": [
+# 	# 	"al_sahel_medical.tasks.weekly"
+# 	# ],
+# 	# "monthly": [
+# 	# 	"al_sahel_medical.tasks.monthly"
+# 	# ],
 # }
+
+
+
+scheduler_events = {
+    "daily": [
+		"al_sahel_medical.al_sahel_medical.api.warranty.update_next_visit_date"
+	],
+
+}
+
+
+
+
+
+
 
 # Testing
 # -------
@@ -242,3 +276,13 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+fixtures = [
+    {
+        "dt": "Workspace",
+        "filters": [
+            ["name", "in", [
+                "Al Sahel Medical Service-Administrator"
+            ]]
+        ]
+    }
+]
