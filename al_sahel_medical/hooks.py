@@ -192,7 +192,20 @@ scheduler_events = {
 		"al_sahel_medical.al_sahel_medical.api.warranty.update_next_visit_date"
 	],
 
+    "cron":{
+	"0 9 * * *":["al_sahel_medical.al_sahel_medical.api.warranty.update_next_visit_date"]
+	}
+
+
+
+
 }
+
+
+
+
+
+# 0 9 * * *
 
 
 

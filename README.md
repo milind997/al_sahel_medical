@@ -1,127 +1,135 @@
- Al Sahel Medical Service Suite
+# Al Sahel Medical Service Suite
 
 Custom Frappe App for Automated Service Contract & Maintenance Management
 
- Project Overview
+## Demo
 
-Al Sahel Medical Service Suite is a custom-built Frappe application designed to manage medical equipment service contracts and automate preventive maintenance workflows.
-The solution ensures predictable servicing, complete traceability, and SLA compliance, while remaining fully upgrade-safe with ERPNext.
+https://github.com/user-attachments/assets/4a008df1-c17b-4959-904b-44d110befdf9
 
-This app is developed as part of a Senior Frappe / ERPNext Developer assessment and follows ERPNext best practices without modifying core functionality.
+## Project Overview
 
- Business Use Case
+Al Sahel Medical Service Suite is a custom-built Frappe application designed to manage medical equipment service contracts and automate preventive maintenance workflows. The solution ensures predictable servicing, complete traceability, and SLA compliance, while remaining fully upgrade-safe with ERPNext.
+
+This app is developed as part of a Senior Frappe/ERPNext Developer assessment and follows ERPNext best practices without modifying core functionality.
+
+## Business Use Case
 
 Al Sahel Medical Supplies Trading L.L.C sells and services medical equipment covered under:
 
-PPM (Planned Preventive Maintenance)
-
-AMC (Annual Maintenance Contract)
+- **PPM** (Planned Preventive Maintenance)
+- **AMC** (Annual Maintenance Contract)
 
 Each equipment requires automated scheduling, reminders, visit tracking, and service history visibility.
 
-🚀 Key Features
-1️⃣ Custom App Foundation
+## Key Features
 
-Custom Frappe app: al_sahel_medical
+### 1. Service Contract Management
 
-Installable on ERPNext
+- Custom **Service Contract Management** DocType
+- Supports PPM and AMC contract types
+- Fields: Customer, Company, Contract Start/End Dates, Contract Type, Periodicity, Number of Visits
+- Status workflow: Draft → Active → Expired
+- Equipment managed via child table with auto-populated Serial No and warranty/AMC expiry dates
 
-Clean, modular, and upgrade-safe architecture
+### 2. Automated Maintenance Scheduling
 
-No ERPNext core code changes
+- Auto-creates **Maintenance Schedules** when a contract is activated
+- Schedules linked to contracts via `custom_service_contract_management` field
+- Duplicate schedule prevention per equipment row
+- Daily scheduled task + 9 AM cron job calculates `custom_next_visit_date` based on pending/partially completed schedule rows
 
-2️⃣ Service Contract Management
+### 3. Maintenance Visit Tracking
 
-Custom Service Contract DocType
+- Extends ERPNext core **Maintenance Visit** with custom fields
+- Auto-populates warranty/AMC status from Serial No on validate
+- Custom fields on Maintenance Visit Purpose child table:
+  - Warranty Expiry Date
+  - AMC Expiry Date
+  - Maintenance Status (Under Warranty / Out of Warranty / Under AMC / Out of AMC)
 
-Supports PPM and AMC contracts
+### 4. Delivery Note Enhancement
 
-Fields include:
+- Adds **"Create Warranty Claim"** button on submitted Delivery Notes
+- Auto-maps customer, company, and item details to the Warranty Claim
+- Prevents duplicate warranty claims for the same Delivery Note
 
-Customer
+### 5. REST APIs
 
-Company
+Whitelisted API endpoints with permission checks:
 
-Contract Start & End Dates
+| Endpoint | Description |
+|---|---|
+| `get_schedules()` | Returns all submitted Maintenance Schedules with next visit dates |
+| `get_visits_by_schedule(maintenance_schedule)` | Fetches all Maintenance Visits linked to a schedule |
+| `update_visit_status(visit, completion_status)` | Updates visit completion status (Partially/Fully Completed) |
+| `get_equipment_history(item_code, serial_no)` | Retrieves service history by item code or serial number |
 
-Contract Type
+### 6. Admin Workspace
 
-Status (Draft / Active / Expired)
+- Custom workspace **"Al Sahel Medical Service-Administrator"** with shortcuts to:
+  - Service Contract Management
+  - Maintenance Schedule
+  - Maintenance Visit
+  - Delivery Note
 
-Equipment managed via child table
+## Workflow
 
-3️⃣ Automated Maintenance Scheduling
+```
+Create Service Contract
+  └─ Add equipment, set dates, contract type (PPM/AMC)
+  └─ Activate contract (status → Active)
+       └─ Auto-creates Maintenance Schedules
+            └─ Scheduler calculates next visit dates (daily + 9 AM)
+                 └─ Create Maintenance Visits
+                      └─ Auto-populates warranty/AMC status from Serial No
+                           └─ Update visit status via API or form
+```
 
-Auto-creates Maintenance Schedules on contract activation
+## Installation
 
-Schedules linked directly to contracts and equipment
+```bash
+# Get the app
+bench get-app https://github.com/<your-org>/al_sahel_medical.git
 
-4️⃣ Maintenance Execution
+# Install on your site
+bench --site <site-name> install-app al_sahel_medical
 
-Uses ERPNext core Maintenance Visit
+# Run migrations
+bench --site <site-name> migrate
+```
 
-Tracks:
+## Project Structure
 
-Visit status (Planned / Partially Completed / Fully Completed)
+```
+al_sahel_medical/
+├── al_sahel_medical/
+│   ├── api/
+│   │   ├── api.py                  # REST API endpoints
+│   │   ├── maintenance_visit.py    # Maintenance Visit hooks & scheduler
+│   │   └── warranty.py             # Warranty Claim creation from Delivery Note
+│   ├── custom/
+│   │   ├── maintenance_schedule.json
+│   │   └── maintenance_visit_purpose.json
+│   ├── doctype/
+│   │   └── service_contract_management/
+│   │       ├── service_contract_management.json
+│   │       ├── service_contract_management.py
+│   │       └── service_contract_management.js
+│   └── fixtures/
+│       └── workspace.json
+├── public/
+│   └── js/
+│       └── delivery_note.js        # Delivery Note custom button
+├── hooks.py                        # App hooks configuration
+└── modules.txt
+```
 
-AMC / Warranty applicability
+## Tech Stack
 
-Supports Material Request creation for spare parts
+- **Framework:** Frappe 15.x
+- **Python:** >= 3.10
+- **License:** MIT
 
-5️⃣ Notifications & Reminders
+## License
 
-Automated reminders triggered at:
-
-1 Month before
-
-1 Week before
-
-1 Day before
-
-Recipients:
-
-Customer
-
-Service Manager
-
-Service Engineer
-
-Notification channels:
-
-ERPNext System Notifications
-
-Email Notifications
-
-Google Task integration
-
-Duplicate notifications are prevented using validation logic.
-
-6️⃣ ERPNext Integration
-
-Delivery Note Enhancement
-
-“Create Warranty Claim” button
-
-Seamless integration with:
-
-Maintenance
-
-Stock
-
-Warranty
-
-Material Requests
-
-7️⃣ API & Mobile Integration
-
-Secure REST APIs with token-based authentication
-
-APIs available to:
-
-Fetch upcoming maintenance schedules
-
-Update maintenance visit status
-
-Retrieve equipment service history
-
-Designed for external systems and mobile applications
+MIT
